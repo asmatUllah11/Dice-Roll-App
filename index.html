@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dice Roller</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #414c60;
+        --surface: rgba(7, 17, 36, 0.92);
+        --surface-strong: rgba(15, 30, 64, 0.95);
+        --accent: #7c3aed;
+        --accent-soft: #8b5cf6;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --border: rgba(148, 163, 184, 0.12);
+        --shadow: 0 32px 90px rgba(7, 17, 36, 0.32);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: #071124;
+        min-height: 100%;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+        min-height: 100vh;
+        position: relative;
+        background:
+          radial-gradient(
+            circle at top,
+            rgba(124, 58, 237, 0.18),
+            transparent 24%
+          ),
+          linear-gradient(180deg, #071124 0%, #0a1632 55%, #071124 100%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 32px;
+        box-shadow: 0 32px 90px rgba(7, 17, 36, 0.32);
+        backdrop-filter: blur(24px);
+        max-width: 400px;
+        margin: 2rem auto;
+      }
+
+      body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(124, 58, 237, 0.16),
+            transparent 20%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(59, 130, 246, 0.12),
+            transparent 22%
+          );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      button.dice,
+      h1,
+      img {
+        position: relative;
+        z-index: 1;
+      }
+
+      button.dice {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--accent), #4f46e5);
+        color: #ffffff;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        box-shadow: 0 20px 40px rgba(124, 58, 237, 0.25);
+        transition:
+          transform 0.2s ease,
+          filter 0.2s ease,
+          box-shadow 0.2s ease;
+        margin-bottom: 1.75rem;
+      }
+
+      button.dice:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+      }
+
+      button.dice:active {
+        transform: translateY(1px);
+        box-shadow: 0 14px 30px rgba(124, 58, 237, 0.22);
+      }
+
+      h1 {
+        margin: 0 0 1.5rem;
+        font-size: clamp(2rem, 5vw, 3rem);
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+        text-transform: capitalize;
+        color: #f8fafc;
+      }
+
+      img {
+        display: block;
+        width: 200px;
+        height: 200px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: transform 0.25s ease;
+        margin: 0 auto;
+      }
+
+      img:hover {
+        transform: translateY(-3px) scale(1.01);
+      }
+
+      .shake {
+        animation: shake 0.7s ease-in-out;
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20%,
+        60% {
+          transform: translateX(-10px);
+        }
+        40%,
+        80% {
+          transform: translateX(10px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button class="dice">Roll Dice</button>
+    <h1>result</h1>
+    <img src="im/1.png" alt="coin" width="80rem" height="80rem" />
+  </body>
+  <script>
+    let dice = document.querySelector(".dice");
+    let result = document.querySelector("h1");
+    let img = document.querySelector("img");
+
+    dice.addEventListener("click", () => {
+      img.classList.add("shake");
+
+      setTimeout(() => {
+        let randomNumber = Math.ceil(Math.random() * 6);
+        result.innerText = String(randomNumber);
+
+        if (randomNumber === 1) {
+          img.src = "im/1.png";
+        } else if (randomNumber === 2) {
+          img.src = "im/2.png";
+        } else if (randomNumber === 3) {
+          img.src = "im/3.jpg";
+        } else if (randomNumber === 4) {
+          img.src = "im/4.png";
+        } else if (randomNumber === 5) {
+          img.src = "im/5.jpg";
+        } else {
+          img.src = "im/6.jpg";
+        }
+
+        img.classList.remove("shake");
+      }, 1000);
+    });
+  </script>
+</html>
